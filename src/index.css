@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-title: "Bebas Neue", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  
+  --color-primary: var(--theme-primary);
+  --color-secondary: var(--theme-secondary);
+  --color-dark: #27272A;
+  --color-light: #FDFBF7;
+  
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+  --glass-bg: rgba(253, 251, 247, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.6);
+}
+
+:root {
+  --theme-primary: #DC2626; /* Rojo Criollo por defecto */
+  --theme-secondary: #0284C7; /* Azul Océano por defecto */
+  background-color: #FDFBF7;
+}
+
+.theme-criollo {
+  --theme-primary: #DC2626;
+  --theme-secondary: #0284C7;
+}
+
+.theme-marine {
+  --theme-primary: #0284C7;
+  --theme-secondary: #DC2626;
+}
+
+/* Transiciones de tema ultra suaves */
+.theme-transition, 
+.theme-transition button,
+.theme-transition span,
+.theme-transition div,
+.theme-transition h1,
+.theme-transition h2,
+.theme-transition h3,
+.theme-transition h4,
+.theme-transition svg {
+  transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              text-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              fill 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+/* Ocultar barra de scroll de forma elegante */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Micro-animaciones para íconos interactivos */
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.pulse-hover:hover {
+  animation: pulse-slow 2s infinite ease-in-out;
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(3deg); }
+}
+
+.wave-icon {
+  animation: wave 3.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Línea de categorías con estilo caligráfico o trazo elegante */
+.category-underline {
+  position: relative;
+}
+
+.category-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 45px;
+  height: 4px;
+  background: var(--color-primary);
+  border-radius: 99px;
+  transition: width 0.3s ease, background-color 0.4s ease;
+}
+
+.category-underline:hover::after {
+  width: 70px;
+}
+
+/* Textura sutil estilo papel pergamino */
+.paper-texture {
+  background-color: #FDFBF7;
+  background-image: radial-gradient(rgba(39, 39, 42, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Efecto hover premium para tarjetas de comida */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px -10px rgba(39, 39, 42, 0.08);
+}
+
